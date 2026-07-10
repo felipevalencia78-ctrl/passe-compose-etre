@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Application éducative pour réviser le passé composé avec l'auxiliaire être."
+    />
+    <title>Passé composé avec être</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="appTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">Français · révision interactive</p>
+          <h1 id="appTitle">Passé composé avec être</h1>
+          <p>
+            Révise les verbes qui utilisent <strong>être</strong>, l'accord du
+            participe passé et la construction complète des phrases.
+          </p>
+        </div>
+
+        <div class="progress-card" aria-label="Progression de la pratique">
+          <span class="progress-label">Maîtrise</span>
+          <strong id="masteryValue">0%</strong>
+          <div class="progress-track" aria-hidden="true">
+            <span id="masteryBar"></span>
+          </div>
+          <span id="progressNote">Complète des exercices pour progresser.</span>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Sections de l'application">
+        <button class="tab-button is-active" type="button" data-view="lesson">
+          Leçon
+        </button>
+        <button class="tab-button" type="button" data-view="quiz">
+          Pratique
+        </button>
+        <button class="tab-button" type="button" data-view="trainer">
+          Écrire
+        </button>
+      </nav>
+
+      <section id="lesson" class="view is-active" aria-labelledby="lessonTitle">
+        <div class="lesson-grid">
+          <article class="lesson-panel">
+            <h2 id="lessonTitle">La formule</h2>
+            <div class="formula" aria-label="Formule du passé composé avec être">
+              <span>Sujet</span>
+              <b>+</b>
+              <span>être</span>
+              <b>+</b>
+              <span>participe accordé</span>
+            </div>
+            <p>
+              Avec ces verbes, le participe passé s'accorde avec le sujet :
+              <strong>-e</strong> au féminin, <strong>-s</strong> au pluriel,
+              <strong>-es</strong> au féminin pluriel.
+            </p>
+            <div class="examples" aria-label="Exemples">
+              <p><b>Il est allé</b> au cinéma.</p>
+              <p><b>Elle est allée</b> au cinéma.</p>
+              <p><b>Ils sont partis</b> tôt.</p>
+              <p><b>Elles sont parties</b> tôt.</p>
+            </div>
+          </article>
+
+          <article class="house-panel" aria-labelledby="houseTitle">
+            <div class="house-roof" aria-hidden="true"></div>
+            <h2 id="houseTitle">La maison d'être</h2>
+            <div id="verbHouse" class="verb-house"></div>
+          </article>
+        </div>
+
+        <article class="tip-strip">
+          <div>
+            <span class="tip-kicker">Attention</span>
+            <p>
+              Certains verbes comme <strong>monter</strong>, <strong>descendre</strong>,
+              <strong>sortir</strong>, <strong>entrer</strong>,
+              <strong>passer</strong> et <strong>retourner</strong> peuvent utiliser
+              <strong>avoir</strong> quand ils ont un complément d'objet direct.
+            </p>
+          </div>
+          <button id="startPracticeButton" class="primary-action" type="button">
+            Commencer la pratique
+          </button>
+        </article>
+      </section>
+
+      <section id="quiz" class="view" aria-labelledby="quizTitle">
+        <div class="practice-layout">
+          <article class="exercise-card">
+            <div class="exercise-topline">
+              <span id="questionCount">Question 1 sur 10</span>
+              <span id="streakBadge">Série 0</span>
+            </div>
+            <h2 id="quizTitle">Choisis la phrase correcte</h2>
+            <p id="quizPrompt" class="prompt"></p>
+            <div id="answerOptions" class="answer-options"></div>
+            <p id="feedback" class="feedback" aria-live="polite"></p>
+            <div class="exercise-actions">
+              <button id="nextButton" class="primary-action" type="button" disabled>
+                Suivant
+              </button>
+              <button id="resetQuizButton" class="ghost-action" type="button">
+                Recommencer
+              </button>
+            </div>
+          </article>
+
+          <aside class="score-panel" aria-label="Score">
+            <div class="score-item">
+              <span>Réponses justes</span>
+              <strong id="correctValue">0</strong>
+            </div>
+            <div class="score-item">
+              <span>Essais</span>
+              <strong id="attemptValue">0</strong>
+            </div>
+            <div class="score-item">
+              <span>Meilleure série</span>
+              <strong id="bestStreakValue">0</strong>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="trainer" class="view" aria-labelledby="trainerTitle">
+        <div class="trainer-grid">
+          <article class="builder-panel">
+            <h2 id="trainerTitle">Construis la phrase</h2>
+            <p id="builderPrompt" class="prompt"></p>
+            <label class="answer-label" for="writtenAnswer">Ta réponse</label>
+            <input
+              id="writtenAnswer"
+              class="text-input"
+              type="text"
+              autocomplete="off"
+              placeholder="Ex. : Elle est allée à Paris."
+            />
+            <p id="builderFeedback" class="feedback" aria-live="polite"></p>
+            <div class="exercise-actions">
+              <button id="checkWrittenButton" class="primary-action" type="button">
+                Vérifier
+              </button>
+              <button id="newWrittenButton" class="ghost-action" type="button">
+                Nouvelle phrase
+              </button>
+            </div>
+          </article>
+
+          <article class="reference-panel">
+            <h2>être au présent</h2>
+            <ul class="etre-list">
+              <li><b>je</b> suis</li>
+              <li><b>tu</b> es</li>
+              <li><b>il / elle / on</b> est</li>
+              <li><b>nous</b> sommes</li>
+              <li><b>vous</b> êtes</li>
+              <li><b>ils / elles</b> sont</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
